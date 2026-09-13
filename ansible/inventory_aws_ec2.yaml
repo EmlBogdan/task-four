@@ -1,0 +1,16 @@
+plugin: amazon.aws.aws_ec2
+aws_profile: aws_ec2
+regions:
+  us-east-1
+
+filters: 
+  instance-state-name: running
+
+keyed_groups:
+  - key: tags.Name
+    prefix: ""
+    separator: ""
+
+compose:
+  ansible_host: public_ip_address if tags.Name == "bastion" else private_ip_address
+  ansible_user: "'ubuntu' if tags.Name == 'bastion' else 'ec2-user'"
