@@ -1,11 +1,12 @@
 resource "aws_instance" "node" {
-  ami                    = "ami-025b6f0b1ac2ef9f7"
-  instance_type          = "t3.medium"
-  subnet_id              = aws_subnet.public_subnet.id
-  vpc_security_group_ids = [aws_security_group.node_sg.id]
-  key_name               = aws_key_pair.bastion_key.key_name
+  ami                         = "ami-025b6f0b1ac2ef9f7"
+  instance_type               = "t3.medium"
+  subnet_id                   = aws_subnet.public_subnet.id
+  vpc_security_group_ids      = [aws_security_group.node_sg.id]
+  key_name                    = aws_key_pair.bastion_key.key_name
+  associate_public_ip_address = true
   tags = {
-    Name = "node"
+    Name = "webservers"
   }
 }
 

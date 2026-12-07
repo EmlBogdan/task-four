@@ -8,8 +8,9 @@ resource "aws_security_group" "bastion_sg" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "allow_bastion_my_ssh" {
+  count             = length(var.allowed_static_ips)
   security_group_id = aws_security_group.bastion_sg.id
-  cidr_ipv4         = var.my_ip
+  cidr_ipv4         = var.allowed_static_ips[count.index]
   from_port         = 22
   ip_protocol       = "tcp"
   to_port           = 22
@@ -22,7 +23,7 @@ resource "aws_vpc_security_group_egress_rule" "allow_all_bastion_traffic_ipv4" {
 }
 
 resource "aws_instance" "bastion" {
-  ami                         = "ami-04086f5f2722d4399"
+  ami                         = "ami-092057d138dee3356"
   instance_type               = "t3.micro"
   subnet_id                   = aws_subnet.public_subnet.id
   vpc_security_group_ids      = [aws_security_group.bastion_sg.id]
